@@ -4,13 +4,54 @@ Format for the CSV file:
 
 | `name_` | `conn_` | `spin_` | `stereo_` | `state_` |
 | -- | -- | -- | -- | -- |
-| `str` | `inchi-main` | `#` | `inchi-stereo` | `sym-#-#` |
-| `str` | `inchi-main` | `#` | `inchi-stereo` | `sym-#-#` |
+| `chemkin-str` | `inchi-main` | `#` | `inchi-stereo` | `sym-#-#` |
+| `chemkin-str` | `inchi-main` | `#` | `inchi-stereo` | `sym-#-#` |
 
-Where `conn_` is the InChI main layer, `stereo_` is the InChI stereochemistry layer, `spin_` is the multiplicity, and `state_` is the symmetry group (`c1-`, `cs-`, ...,`d2h-`) followed by the irrep number (following Molpro's designation) and the number of states within that irrep.  The `stereo_` and `state_` specifications are optional.
+Where `name_` is an arbitrary name in CHEMKIN format, `conn_` is the InChI main layer, `stereo_` is the InChI stereochemistry layer, `spin_` is the multiplicity, and `state_` is the symmetry group (`c1-`, `cs-`, ...,`d2h-`) followed by the irrep number (following Molpro's designation) and the number of states within that irrep.  The `state_` specification is optional.
 
-The same name can be used for multiple stereoisomers and electronic states when these need to be treated together.
+The same name can be used for multiple stereoisomers and electronic states when these need to be treated together in a reaction.
 
 Directory tree structure:
 
-`formula` / `conn_` [hash key] / `spin_` / `stereo_` / 
+* Each species can be specified as follows:
+
+  * `formula` / `inchi-main-key` / `spin_` / `inchi-stereo-key` / `state_` /
+
+* Within a given species directory you can then have
+
+  * `method` /
+    * `conformers` /
+    * etc
+
+
+# Reactions
+
+Format for the CSV file:
+
+| `name_` | `spin_` | `state_` | `bonds_` |
+| -- | -- | -- | -- |
+| `chemkin-str` | `#` | `sym-#-#` | ? |
+| `chemkin-str` | `#` | `sym-#-#` | ? |
+
+Where `name_` is a CHEMKIN reaction name, composed of species names defined in the species CSV file.
+
+Directory tree structure:
+
+* Each reaction can be specified as follows:
+
+  * `formula` / `rinchi-main-key` / `rinchi-direction`? / `stereo combos` / `state_` /
+
+* Each reaction path (?) can be specified as:
+  * `
+
+* Within a given reaction directory you can then have three pseudo-species directories:
+
+  * `ts` /
+  * `pre-complex` /
+  * `post-complex` /
+
+* Within a given species directory you can then have
+  * `method` /
+    * `conformers` /
+    * etc
+
