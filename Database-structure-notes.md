@@ -2,10 +2,10 @@
 
 Format for the CSV file:
 
-| `name_` | `conn_` | `spin_` | `stereo_` | `state_` |
+| `name_` | `conn_` | `stereo_` | `spin_` | `state_` |
 | -- | -- | -- | -- | -- |
-| `chemkin-str` | `inchi-main` | `#` | `inchi-stereo` | `sym-#-#` |
-| `chemkin-str` | `inchi-main` | `#` | `inchi-stereo` | `sym-#-#` |
+| `chemkin-str` | `inchi-main` | `inchi-stereo` | `#` | `sym-#-#` |
+| `chemkin-str` | `inchi-main` | `inchi-stereo` | `#` | `sym-#-#` |
 
 Where `name_` is an arbitrary name in CHEMKIN format, `conn_` is the InChI main layer, `stereo_` is the InChI stereochemistry layer, `spin_` is the multiplicity, and `state_` is the symmetry group (`c1-`, `cs-`, ...,`d2h-`) followed by the irrep number (following Molpro's designation) and the number of states within that irrep.  The `state_` specification is optional.
 
@@ -15,7 +15,7 @@ Directory tree structure:
 
 * Each species can be specified as follows:
 
-  * `formula` / `inchi-main-key` / `spin_` / `inchi-stereo-key` / `state_` /
+  * `formula` / `inchi-main-key` / `inchi-stereo-key` / `spin_` / `state_` /
 
 * Within a given species directory you can then have
 
@@ -26,6 +26,11 @@ Directory tree structure:
 
 # Reactions
 
+
+*
+  * `type` / `formula` / 
+  * 
+
 Format for the CSV file:
 
 | `name_` | `spin_` | `state_` | `bonds_` |
@@ -33,7 +38,7 @@ Format for the CSV file:
 | `chemkin-str` | `#` | `sym-#-#` | ? |
 | `chemkin-str` | `#` | `sym-#-#` | ? |
 
-Where `name_` is a CHEMKIN reaction name, composed of species names defined in the species CSV file.
+Where `name_` is a CHEMKIN reaction name composed of species names defined in the species CSV file, `spin_` is the total multiplicity of the reactive system, `state_` is the overall electronic state of the system, and `bonds_` describes the bonds broken and formed in InChI-ER format.
 
 Directory tree structure:
 
@@ -42,7 +47,6 @@ Directory tree structure:
   * `formula` / `rinchi-main-key` / `rinchi-direction`? / `stereo combos` / `state_` /
 
 * Each reaction path (?) can be specified as:
-  * `
 
 * Within a given reaction directory you can then have three pseudo-species directories:
 
@@ -54,4 +58,3 @@ Directory tree structure:
   * `method` /
     * `conformers` /
     * etc
-
