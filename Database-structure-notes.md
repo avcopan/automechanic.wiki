@@ -26,11 +26,6 @@ Directory tree structure:
 
 # Reactions
 
-
-*
-  * `type` / `formula` / 
-  * 
-
 Format for the CSV file:
 
 | `name_` | `spin_` | `state_` | `bonds_` |
@@ -44,7 +39,7 @@ Directory tree structure:
 
 * Each reaction can be specified as follows:
 
-  * `formula` / `rinchi-main-key` / `rinchi-direction`? / `stereo combos` / `state_` /
+  * `type`? / `formula` / `rinchi-main-key` / `rinchi-direction`? / `stereo combos` / `state_` /
 
 * Each reaction path (?) can be specified as:
 
