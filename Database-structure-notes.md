@@ -2,7 +2,7 @@
 
 Format for the CSV file:
 
-| `name_` | `conn_` | `stereo_` | `spin_` | `state_` |
+| `name_` | `conn_` | `stereo_` | `mult_` | `state_` |
 | -- | -- | -- | -- | -- |
 | `chemkin-str` | `inchi-main` | `inchi-stereo` | `#` | `sym-#-#` |
 | `chemkin-str` | `inchi-main` | `inchi-stereo` | `#` | `sym-#-#` |
@@ -23,6 +23,7 @@ Directory tree structure:
     * `conformers` /
     * etc
 
+We should also have somewhere to but named reference data that we didn't compute.
 
 # Reactions
 
