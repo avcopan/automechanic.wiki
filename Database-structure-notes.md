@@ -23,7 +23,7 @@ Directory tree structure:
     * `conformers` /
     * etc
 
-We should also have somewhere to but named reference data that we didn't compute.
+We should also have somewhere to put named reference data that we didn't compute.
 
 # Reactions
 
