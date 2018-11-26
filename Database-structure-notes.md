@@ -19,6 +19,8 @@ Directory tree structure:
 
 * Within a given species directory you can then have
 
+  * `info` /   [method-independent information]
+    * `start_geom.xyz`
   * `method` /
     * `conformers` /
     * etc
